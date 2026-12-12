@@ -246,6 +246,14 @@ syntactic sugar はすべてパーサの中でコア項に展開されます。
 
   `eta (theta t)` は `t` に簡約
 
+- theta の適用:
+
+  `(theta t) u` は `u t` に簡約
+
+- tau の適用:
+
+  `(tau m n) u` は `n (m u)` に簡約
+
 4.2 正規形
 
 - 上記のような redex がどこにも含まれない項を正規形と呼びます。
