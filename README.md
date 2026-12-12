@@ -81,7 +81,8 @@ Lambda is not closed; free variable: k
 - Types: type variables `'a`, `Bot`, products `A * B`, functions `A -> B`.
 - Terms: variables, `\x : A -> t`, application, pairs `(t, u)`, `fst t`,
   `snd t`, `eps A t`, `tau m n`, `eta t`, `theta t`, `zeta t`, `xi t`.
-- Reductions: projections of pairs, beta reduction, and `eta (theta t)` to `t`.
+- Reductions: projections of pairs, beta reduction, `eta (theta t)` to `t`,
+  `(theta t) u` to `u t`, and `(tau m n) u` to `n (m u)`.
   There are no reductions whose root is `zeta` or `xi`.
 - Syntactic sugar, expanded by the parser: n-ary tuples `(t1, t2, t3)`
   (right-nested pairs) and `let x = e1 in e2`.

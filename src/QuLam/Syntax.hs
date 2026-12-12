@@ -204,7 +204,8 @@ freshVar base vs =
     else base
 
 -- 1-step reduction (outermost-leftmost).
--- 現時点では β は扱わず、射影と eta/theta のみ簡約する。
+-- 射影、β、eta (theta M)、および関数位置に theta M または tau M N をもつ適用を簡約する。
+-- zeta と xi を根にもつ簡約はない。
 step :: Term -> Maybe Term
 step term =
   case term of
@@ -258,8 +259,16 @@ step term =
     App (Lam x ty m) n ->
       Just (subst x n m)
 
+    -- (theta M) N  --->  N M
+    App (Theta m) n ->
+      Just (App n m)
+
+    -- (tau M N) K  --->  N (M K)
+    App (Tau m n) k ->
+      Just (App n (App m k))
+
     App m n -> do
-      -- β-redex でない場合は、外側に redex が無いので内側を簡約
+      -- 上のどの redex でもない場合は、外側に redex が無いので内側を簡約
       case step m of
         Just m' -> Just (App m' n)
         Nothing -> do

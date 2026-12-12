@@ -242,6 +242,14 @@ The basic redexes are as follows.
 
   eta (theta t) reduces to t.
 
+- Application of theta:
+
+  (theta t) u reduces to u t.
+
+- Application of tau:
+
+  (tau m n) u reduces to n (m u).
+
 4.2 Normal forms
 
 - A term that contains none of the above redexes is called a normal form.

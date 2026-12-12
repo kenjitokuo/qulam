@@ -1,0 +1,6 @@
+context:
+k : 'a -> Bot
+y : 'a
+
+term:
+(tau (\x : 'a -> x) k) y
